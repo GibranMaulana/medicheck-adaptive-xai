@@ -248,6 +248,7 @@ export default function App() {
                 </label>
                 <input
                   id="age-input"
+                  name="age"
                   type="number"
                   min={15}
                   max={99}
@@ -271,6 +272,7 @@ export default function App() {
                 </label>
                 <select
                   id="occupation-select"
+                  name="occupation"
                   required
                   value={demographics.occupation}
                   onChange={(e) =>

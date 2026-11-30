@@ -128,6 +128,7 @@ export function buildSessionRow({
   const baseLevel = String(evalData.baseLevel || "").toLowerCase();
   const effectiveLevel = String(evalData.effectiveLevel || baseLevel || "").toLowerCase();
   const expectedAdoptKey =
+    (baseLevel && LEVELS[baseLevel] && LEVELS[baseLevel].adoptKey) ||
     (evalData.levelMeta && evalData.levelMeta.adoptKey) ||
     (LEVELS[effectiveLevel] && LEVELS[effectiveLevel].adoptKey) ||
     "";

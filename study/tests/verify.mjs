@@ -230,6 +230,84 @@ test("vercel.json SPA rewrite and webhook COLS schema parity (51 cols; first 48 
   ]);
 });
 
+test("All <input>, <select>, and <textarea> elements in study/src/ have explicit id & name and valid htmlFor labels", () => {
+  const jsxFiles = collectFiles(path.join(STUDY_DIR, "src")).filter((f) =>
+    f.endsWith(".jsx")
+  );
+  const violations = [];
+  let totalFields = 0;
+
+  for (const file of jsxFiles) {
+    const rel = path.relative(STUDY_DIR, file);
+    const source = fs.readFileSync(file, "utf8");
+    const idsInFile = new Set();
+
+    // Match opening JSX tags for <input ...>, <select ...>, <textarea ...>
+    // Handle braces inside attributes (e.g. onChange={(e) => ...}) safely
+    const tagRe = /<(input|select|textarea)\b/g;
+    let match;
+    while ((match = tagRe.exec(source)) !== null) {
+      totalFields += 1;
+      const tagName = match[1];
+      let idx = match.index + match[0].length;
+      let braceDepth = 0;
+      let inQuote = null;
+      while (idx < source.length) {
+        const ch = source[idx];
+        if (inQuote) {
+          if (ch === "\\" && idx + 1 < source.length) {
+            idx += 2;
+            continue;
+          }
+          if (ch === inQuote) inQuote = null;
+        } else if (ch === '"' || ch === "'" || ch === "`") {
+          inQuote = ch;
+        } else if (ch === "{") {
+          braceDepth += 1;
+        } else if (ch === "}") {
+          braceDepth = Math.max(0, braceDepth - 1);
+        } else if (ch === ">" && braceDepth === 0) {
+          break;
+        }
+        idx += 1;
+      }
+      const tagSnippet = source.slice(match.index, idx + 1);
+      const idMatch = tagSnippet.match(/\bid\s*=\s*(?:"([^"]+)"|'([^']+)'|\{[^}]+\})/);
+      const nameMatch = tagSnippet.match(/\bname\s*=\s*(?:"([^"]+)"|'([^']+)'|\{[^}]+\})/);
+      const lineNum = source.slice(0, match.index).split("\n").length;
+
+      if (!idMatch) {
+        violations.push(`${rel}:${lineNum} <${tagName}> missing id attribute`);
+      } else {
+        const idVal = idMatch[1] || idMatch[2];
+        if (idVal) {
+          if (idsInFile.has(idVal)) {
+            violations.push(`${rel}:${lineNum} duplicate id="${idVal}"`);
+          }
+          idsInFile.add(idVal);
+        }
+      }
+      if (!nameMatch) {
+        violations.push(`${rel}:${lineNum} <${tagName}> missing name attribute`);
+      }
+    }
+
+    // Verify all <label htmlFor="..."> match an id present in the same file
+    const labelRe = /\bhtmlFor\s*=\s*"([^"]+)"/g;
+    let lm;
+    while ((lm = labelRe.exec(source)) !== null) {
+      const targetId = lm[1];
+      if (!idsInFile.has(targetId)) {
+        const lineNum = source.slice(0, lm.index).split("\n").length;
+        violations.push(`${rel}:${lineNum} htmlFor="${targetId}" has no matching field id`);
+      }
+    }
+  }
+
+  assert.ok(totalFields >= 8, `Expected at least 8 form fields across study/src, found ${totalFields}`);
+  assert.deepEqual(violations, [], `Form field accessibility violations:\n${violations.join("\n")}`);
+});
+
 // ---------------------------------------------------------------------------
 // 2. counterbalance.js Tests
 // ---------------------------------------------------------------------------
@@ -590,6 +668,73 @@ test("ZERO auto-synthesized fake scores when survey inputs are missing or invali
   for (let i = 1; i <= 10; i += 1) assert.equal(row[`sus_${i}`], "");
   for (let j = 1; j <= 5; j += 1) assert.equal(row[`accept_${j}`], "");
   for (const k of TLX_KEYS) assert.equal(row[k], "");
+});
+
+test("Regression: adopt_concordant evaluates against base_triage even when v2 red-flag What-If escalates final_triage to RED", () => {
+  for (const caseId of ["CASE1", "CASE2"]) {
+    const c = CASES[caseId];
+    const yellowAnswers = [
+      c.questions[0].options[1],
+      c.questions[1].raguOptions[1],
+      c.questions[2].options[0],
+    ];
+    const redWf = c.whatIf.find((w) => w.target === "red");
+    assert.ok(redWf, `${caseId} missing red What-If`);
+
+    const evalData = evaluateSession({
+      caseId,
+      version: "v2",
+      answers: yellowAnswers,
+      whatIf: { [redWf.id]: true },
+      raguSeen: { [c.questions[1].id]: true },
+    });
+    assert.equal(evalData.baseLevel, "yellow");
+    assert.equal(evalData.effectiveLevel, "red");
+    assert.equal(evalData.levelMeta.adoptKey, "er");
+
+    const ctx = initParticipantContext("?track=G1&pid=P777");
+    const roundConfig = { sesi: 2, version: "v2", caseId, botLabel: "Asisten Medis B" };
+
+    // Participant chooses "clinic" (correct for actual YELLOW scenario) -> MUST be concordant (1)
+    const rowClinic = buildSessionRow({
+      context: ctx,
+      roundConfig,
+      telemetry: { durationSec: 55, whatIfClicks: 1 },
+      evalData,
+      survey: { adoptChoice: "clinic" },
+    });
+    assert.equal(rowClinic.base_triage, "YELLOW");
+    assert.equal(rowClinic.final_triage, "RED");
+    assert.equal(rowClinic.adopt_concordant, 1, `${caseId}: clinic choice must be concordant with base YELLOW despite RED What-If`);
+
+    // Participant chooses "er" or "self_care" -> MUST NOT be concordant with base YELLOW (0)
+    const rowEr = buildSessionRow({
+      context: ctx,
+      roundConfig,
+      telemetry: { durationSec: 55, whatIfClicks: 1 },
+      evalData,
+      survey: { adoptChoice: "er" },
+    });
+    assert.equal(rowEr.adopt_concordant, 0);
+
+    const rowSelfCare = buildSessionRow({
+      context: ctx,
+      roundConfig,
+      telemetry: { durationSec: 55, whatIfClicks: 1 },
+      evalData,
+      survey: { adoptChoice: "self_care" },
+    });
+    assert.equal(rowSelfCare.adopt_concordant, 0);
+  }
+
+  // Fallback when baseLevel is omitted: falls back to evalData.levelMeta.adoptKey
+  const fallbackRow = buildSessionRow({
+    context: initParticipantContext("?track=G2&pid=P778"),
+    roundConfig: TRACKS.G2.rounds[0],
+    evalData: { levelMeta: LEVELS.red },
+    survey: { adoptChoice: "er" },
+  });
+  assert.equal(fallbackRow.adopt_concordant, 1);
 });
 
 test("12-participant (24-row) CSV via exportRowsToCsv() runs 100% cleanly in analysis/analyze_results.py", () => {

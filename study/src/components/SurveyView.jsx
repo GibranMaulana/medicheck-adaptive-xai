@@ -415,14 +415,24 @@ export default function SurveyView({ roundConfig, onCompleteSurvey }) {
                 Catatan Singkat untuk {roundConfig.botLabel} (Opsional)
               </h3>
               <div className="space-y-2.5">
+                <label htmlFor="round-qual-best" className="sr-only">
+                  Hal yang paling membantu dari asisten ini
+                </label>
                 <input
+                  id="round-qual-best"
+                  name="roundQualBest"
                   type="text"
                   value={roundQualBest}
                   onChange={(e) => setRoundQualBest(e.target.value)}
                   placeholder="Hal yang paling membantu dari asisten ini..."
                   className="w-full rounded-xl bg-[#F5F5F7] border border-transparent focus:border-[#0071E3] focus:bg-white px-3.5 py-2.5 text-sm text-[#1D1D1F] placeholder:text-[#86868B] outline-none transition-colors"
                 />
+                <label htmlFor="round-qual-improve" className="sr-only">
+                  Hal yang dirasa masih membingungkan atau perlu diperbaiki
+                </label>
                 <input
+                  id="round-qual-improve"
+                  name="roundQualImprove"
                   type="text"
                   value={roundQualImprove}
                   onChange={(e) => setRoundQualImprove(e.target.value)}
@@ -499,14 +509,24 @@ export default function SurveyView({ roundConfig, onCompleteSurvey }) {
               Masukan Tambahan Anda (Opsional)
             </h3>
             <div className="space-y-2.5">
+              <label htmlFor="final-qual-best" className="sr-only">
+                Fitur atau cara penjelasan apa yang paling membantu Anda
+              </label>
               <textarea
+                id="final-qual-best"
+                name="finalQualBest"
                 rows={2}
                 value={finalQualBest}
                 onChange={(e) => setFinalQualBest(e.target.value)}
                 placeholder="Fitur atau cara penjelasan apa yang paling membantu Anda?"
                 className="w-full rounded-xl bg-[#F5F5F7] border border-transparent focus:border-[#0071E3] focus:bg-white px-3.5 py-2.5 text-sm text-[#1D1D1F] placeholder:text-[#86868B] outline-none transition-colors resize-none"
               />
+              <label htmlFor="final-qual-improve" className="sr-only">
+                Apa yang menurut Anda masih perlu disempurnakan
+              </label>
               <textarea
+                id="final-qual-improve"
+                name="finalQualImprove"
                 rows={2}
                 value={finalQualImprove}
                 onChange={(e) => setFinalQualImprove(e.target.value)}

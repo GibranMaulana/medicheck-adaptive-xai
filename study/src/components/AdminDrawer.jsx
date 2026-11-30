@@ -107,6 +107,7 @@ export default function AdminDrawer({ open, onClose }) {
           </label>
           <input
             id="webhook-url-input"
+            name="webhookUrl"
             type="url"
             value={webhookInput}
             onChange={(e) => setWebhookInput(e.target.value)}
@@ -139,6 +140,7 @@ export default function AdminDrawer({ open, onClose }) {
               </label>
               <input
                 id="admin-pid"
+                name="adminPid"
                 type="text"
                 value={pidInput}
                 onChange={(e) => setPidInput(e.target.value)}
