@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0B2C52" />
+  <meta name="description" content="MediCheck — Aplikasi Web Pra-Triase Kesehatan Berbahasa Indonesia dengan Adaptive XAI, Eksplorasi Visual Interaktif, dan Auto-Evaluasi (PPK Kemenkes RI FKTP 4A · Kelompok 5 Kelas B S1 Informatika UNS)." />
+  <title>MediCheck — Pra-Triase Kesehatan Adaptive XAI</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="app/styles.css" />
+</head>
+<body>
+  <!-- Clean 1-Row Top Bar (otomatis disembunyikan pada ?mode=test) -->
+  <header id="demo-bar" class="demo-bar" aria-label="Bilah Kontrol MediCheck Adaptive XAI"></header>
+
+  <!-- Main Mobile-First Stage -->
+  <main id="app-stage" class="app-stage" aria-live="polite">
+    <div id="phone-shell" class="phone-shell">
+      <div class="phone-status" aria-hidden="true">
+        <span id="status-time">09:41</span>
+        <span class="status-pill">MediCheck · Adaptive XAI</span>
+        <span>5G · 100%</span>
+      </div>
+      <div id="app-header" class="app-header"></div>
+      <nav id="journey-bar" class="journey-bar cols-3" aria-label="Tahapan pemeriksaan"></nav>
+      <div id="app-body" class="app-body"></div>
+      <div id="app-footer" class="app-footer"></div>
+      <div id="modal-root" class="modal-root" hidden></div>
+    </div>
+  </main>
+
+  <!-- Toast notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <!-- Modals (Demo/Researcher view) -->
+  <div id="dataset-modal" class="desktop-modal" hidden></div>
+  <div id="stats-modal" class="desktop-modal" hidden></div>
+
+  <!-- Dedicated 1-Page Printable Doctor Summary Sheet (@media print) -->
+  <section id="print-sheet" class="print-sheet" aria-hidden="true"></section>
+
+  <!-- Classic script tags (zero CORS issues via file:/// or GitHub Pages) -->
+  <script src="app/clinical_dataset.js"></script>
+  <script src="app/clinical_engine.js"></script>
+  <script src="app/integrations.js"></script>
+  <script src="app/auto_integrations.js"></script>
+  <script src="app/auto_app.js"></script>
+</body>
+</html>

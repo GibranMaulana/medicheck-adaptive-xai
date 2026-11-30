@@ -1,0 +1,21 @@
+# Exclude heavy presentation, Word docs, raw Figma exports, and local backups
+*.pptx
+*.docx
+*.xlsx
+*.zip
+*.png
+*.pdf
+drive-download-*/
+Project_Akhir_Adaptive_XAI/
+
+# Exclude local prototype & archived manual variant (repo focuses on Auto-Evaluated Adaptive XAI)
+lofi.html
+medicheck_manual.html
+medicheck_auto.html
+app/app.js
+
+# OS & Python artifacts
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db

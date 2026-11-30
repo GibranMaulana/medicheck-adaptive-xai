@@ -1,0 +1,12 @@
+{
+  "name": "MediCheck — Pra-Triase Adaptive XAI",
+  "short_name": "MediCheck",
+  "description": "Aplikasi web pra-triase kesehatan berbahasa Indonesia berbasis PPK Kemenkes RI FKTP 4A dengan Adaptive Explainable AI (XAI) dan eksplorasi visual interaktif.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F8FAFC",
+  "theme_color": "#0B2C52",
+  "lang": "id-ID",
+  "categories": ["medical", "health", "education"]
+}

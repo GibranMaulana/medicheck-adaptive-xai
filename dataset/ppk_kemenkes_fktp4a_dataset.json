@@ -1,0 +1,105 @@
+{
+  "metadata": {
+    "name": "MediCheck Indonesian Pre-Triage Knowledge Base & Colloquial Corpus",
+    "version": "1.0.0",
+    "clinical_source": "Panduan Praktik Klinis (PPK) Dokter di FKTP — KMK RI No. HK.01.07/MENKES/1186/2022 & WHO ICD-10",
+    "team": "Kelompok 5 · Kelas B — Gibran Maulana Azmi (L0124100) & Radit Alfa Anugerah Bombing (L0124116)",
+    "institution": "S1 Informatika, FATISDA, Universitas Sebelas Maret (UNS)",
+    "clusters": 3,
+    "diseases_count": 9,
+    "corpus_utterances_count": 45
+  },
+  "diseases": [
+    {
+      "icd10": "J02.9",
+      "name": "Faringitis Akut",
+      "cluster": "CASE1",
+      "competency": "4A",
+      "hallmark_symptoms": ["Nyeri menelan (odinofagia)", "Demam > 38°C", "Tonsil hiperemis / bercak putih (eksudat)", "Pembesaran kelenjar leher anterior"],
+      "uncertainty_triggers": ["Sulit melihat bercak putih amandel tanpa cermin & senter", "Ragu warna/kekentalan dahak"],
+      "red_flags": ["Sesak napas (dispnea)", "Stridor inspirasi", "Tidak bisa menelan air liur (drooling)", "Trismus berat"],
+      "fktp_action": "Poli Umum FKTP (KUNING); IGD (MERAH) bila ada red flag."
+    },
+    {
+      "icd10": "J00",
+      "name": "Common Cold / Nasofaringitis Akut",
+      "cluster": "CASE1",
+      "competency": "4A",
+      "hallmark_symptoms": ["Hidung berair bening", "Batuk ringan", "Tenggorokan gatal/mengganjal ringan", "Tanpa demam tinggi"],
+      "uncertainty_triggers": ["Ragu gejala virus ringan vs radang bakteri"],
+      "red_flags": ["Sesak napas", "Demam tinggi menetap > 5 hari"],
+      "fktp_action": "Rawat mandiri di rumah (HIJAU): istirahat, cairan hangat, pantau 3–5 hari."
+    },
+    {
+      "icd10": "J30.4",
+      "name": "Rinitis Alergi",
+      "cluster": "CASE1",
+      "competency": "4A",
+      "hallmark_symptoms": ["Bersin berulang pagi hari", "Hidung & tenggorokan gatal dipicu debu/dingin", "Ingus encer bening", "Tidak demam"],
+      "uncertainty_triggers": ["Sering tertukar dengan flu atau radang tenggorokan awal"],
+      "red_flags": ["Sesak napas mengi berat / anafilaksis"],
+      "fktp_action": "Rawat mandiri & hindari alergen (HIJAU); ke FKTP bila mengganggu aktivitas."
+    },
+    {
+      "icd10": "A90/A91",
+      "name": "Demam Dengue / DBD",
+      "cluster": "CASE2",
+      "competency": "4A / 3B",
+      "hallmark_symptoms": ["Demam mendadak tinggi 2–7 hari", "Nyeri belakang bola mata (retro-orbital)", "Mialgia/artralgia", "Bintik petekie tidak memudar saat ditekan", "Fase kritis hari ke-3/4 (pelana kuda)"],
+      "uncertainty_triggers": ["Uji tekan petekie DBD vs gigitan nyamuk", "Salah paham turunnya demam hari ke-3 dikira sembuh"],
+      "red_flags": ["Nyeri perut hebat kontinu", "Muntah persisten (>=3x)", "Mimisan / gusi berdarah", "Tangan-kaki dingin lembap (syok DSS)"],
+      "fktp_action": "Periksa darah lengkap (trombosit & hematokrit) di FKTP (KUNING); segera IGD/119 (MERAH) bila ada warning signs."
+    },
+    {
+      "icd10": "A01.0",
+      "name": "Demam Tifoid",
+      "cluster": "CASE2",
+      "competency": "4A",
+      "hallmark_symptoms": ["Demam naik bertahap (step-ladder) terutama sore–malam", "Mual, perut tidak nyaman, gangguan BAB", "Lidah kotor (typhoid tongue)"],
+      "uncertainty_triggers": ["Sulit membedakan pola demam tifoid vs DBD pada hari ke-3"],
+      "red_flags": ["Nyeri perut tajam mendadak", "Penurunan kesadaran", "BAB berdarah"],
+      "fktp_action": "Evaluasi Poli FKTP (KUNING) untuk pemeriksaan penunjang & terapi."
+    },
+    {
+      "icd10": "B34.9",
+      "name": "Demam Virus Akut Non-Spesifik",
+      "cluster": "CASE2",
+      "competency": "4A",
+      "hallmark_symptoms": ["Demam ringan < 48 jam", "Tanpa ruam petekie", "Kondisi umum tetap segar & masih bisa minum baik"],
+      "uncertainty_triggers": ["Khawatir demam awal mengarah ke DBD"],
+      "red_flags": ["Demam > 3 hari disertai lemas hebat atau perdarahan"],
+      "fktp_action": "Pantau suhu & hidrasi di rumah (HIJAU); cek FKTP bila berlanjut sampai hari ke-3."
+    },
+    {
+      "icd10": "K21.9",
+      "name": "GERD (Gastroesophageal Reflux Disease)",
+      "cluster": "CASE3",
+      "competency": "4A",
+      "hallmark_symptoms": ["Rasa panas terbakar naik vertikal ulu hati ke tengah dada (heartburn)", "Mulut asam/pahit (regurgitasi)", "Memburuk usai makan pedas/kopi lalu berbaring"],
+      "uncertainty_triggers": ["Cemas nyeri dada dikira serangan jantung", "Ragu BAB gelap makanan vs melena"],
+      "red_flags": ["Nyeri dada ditindih menjalar lengan kiri/rahang + keringat dingin", "Muntah darah", "BAB hitam pekat aspal (melena)"],
+      "fktp_action": "Poli FKTP (KUNING) untuk terapi penekan asam & modifikasi gaya hidup; IGD (MERAH) bila ada red flag."
+    },
+    {
+      "icd10": "K30",
+      "name": "Dispepsia Fungsional (Maag)",
+      "cluster": "CASE3",
+      "competency": "4A",
+      "hallmark_symptoms": ["Perih/kembung terlokalisasi di ulu hati", "Cepat kenyang atau kambuh saat telat makan", "Tanpa penjalaran nyeri ke lengan/rahang"],
+      "uncertainty_triggers": ["Tumpang tindih gejala dengan GERD"],
+      "red_flags": ["Muntah darah (hematemesis)", "BAB hitam lengket (melena)", "Penurunan berat badan drastis"],
+      "fktp_action": "Atur pola makan (HIJAU) atau konsultasi Poli FKTP (KUNING) bila berulang."
+    },
+    {
+      "icd10": "I20.9",
+      "name": "Skrining Eksklusi Angina / Nyeri Dada Kardiak",
+      "cluster": "CASE3",
+      "competency": "3B (Rujuk)",
+      "hallmark_symptoms": ["Nyeri dada menekan seperti ditindih beban berat", "Dipicu aktivitas fisik", "Menjalar ke lengan kiri, bahu, punggung, atau rahang", "Disertai keringat dingin / sesak"],
+      "uncertainty_triggers": ["Sering dikira masuk angin atau asam lambung naik"],
+      "red_flags": ["Nyeri dada khas kardiak + keringat dingin / sesak -> ZONA MERAH IGD"],
+      "fktp_action": "Darurat segera IGD / hubungi PSC 119 (MERAH) untuk EKG & penanganan kegawatdaruratan."
+    }
+  ],
+  "corpus_csv_file": "dataset/korpus_ujaran_gejala_indonesia.csv"
+}
